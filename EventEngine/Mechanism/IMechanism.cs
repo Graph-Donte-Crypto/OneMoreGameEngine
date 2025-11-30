@@ -1,9 +1,9 @@
-﻿using EventEngine.Action;
-using EventEngine.Entity;
+﻿using AbsoluteEngine.Action;
+using AbsoluteEngine.Entity;
 using System.Diagnostics;
 using System.Diagnostics.CodeAnalysis;
 
-namespace EventEngine.Mechanism;
+namespace AbsoluteEngine.Mechanism;
 
 public interface IHaveCustomName
 {

@@ -1,4 +1,4 @@
-﻿namespace EventEngine.Entity;
+﻿namespace AbsoluteEngine.Entity;
 public interface IEntityManager
 {
     public EntityMutRef AddEntity();

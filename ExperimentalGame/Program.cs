@@ -1,6 +1,6 @@
-﻿using EventEngine.Action;
-using EventEngine.Entity;
-using EventEngine.Mechanism;
+﻿using AbsoluteEngine.Action;
+using AbsoluteEngine.Entity;
+using AbsoluteEngine.Mechanism;
 using ExperimentalGame.Components;
 using ExperimentalGame.Features.AI;
 using ExperimentalGame.Features.Draw;
@@ -259,7 +259,7 @@ namespace ExperimentalGame
                 drawers,
                 measure
             );
-            gameManager.RenderWindow.SetFramerateLimit(60);
+            gameManager.RenderWindow.SetFramerateLimit(120);
             gameManager.Main();
         }
     }

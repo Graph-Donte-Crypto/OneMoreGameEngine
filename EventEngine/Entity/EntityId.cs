@@ -1,6 +1,6 @@
 ﻿using System.Diagnostics.CodeAnalysis;
 
-namespace EventEngine.Entity;
+namespace AbsoluteEngine.Entity;
 public record EntityId(Guid Guid);
 
 public readonly record struct EntityRef(EntityId EntityId, IEntityView View)

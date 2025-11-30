@@ -1,7 +1,7 @@
-﻿using EventEngine.Entity;
-using EventEngine.Mechanism;
+﻿using AbsoluteEngine.Entity;
+using AbsoluteEngine.Mechanism;
 
-namespace EventEngine.Action
+namespace AbsoluteEngine.Action
 {
     public class ActionConsumerComponent<T> : IEntityComponent<ActionConsumerComponent<T>>
         where T : IBaseEntityAction

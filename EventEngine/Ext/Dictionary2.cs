@@ -1,4 +1,4 @@
-﻿namespace EventEngine.Ext;
+﻿namespace AbsoluteEngine.Ext;
 
 public class Dictionary2<TKey1, TKey2, TValue>
     : Dictionary<TKey1, Dictionary<TKey2, TValue>>

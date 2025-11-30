@@ -1,7 +1,7 @@
-﻿using EventEngine.Entity;
+﻿using AbsoluteEngine.Entity;
 using System.Diagnostics.CodeAnalysis;
 
-namespace EventEngine.Ext;
+namespace AbsoluteEngine.Ext;
 
 public class MetaDictionary2<TKey1, TKey2, TValue> : IMetaDictionary2<TKey1, TKey2, TValue>
     where TKey1 : notnull

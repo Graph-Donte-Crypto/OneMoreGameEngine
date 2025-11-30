@@ -1,5 +1,5 @@
-﻿using EventEngine.Entity;
-using EventEngine.Mechanism;
+﻿using AbsoluteEngine.Entity;
+using AbsoluteEngine.Mechanism;
 using ExperimentalGame.Other;
 
 namespace ExperimentalGame.Features.Weapon

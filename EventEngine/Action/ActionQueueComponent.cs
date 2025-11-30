@@ -1,6 +1,6 @@
 ﻿using ConcurrentCollections;
-using EventEngine.Action;
-using EventEngine.Entity;
+using AbsoluteEngine.Action;
+using AbsoluteEngine.Entity;
 using System.Collections.Concurrent;
 
 namespace ExperimentalGame.Components

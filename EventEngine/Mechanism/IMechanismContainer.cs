@@ -1,4 +1,4 @@
-﻿namespace EventEngine.Mechanism;
+﻿namespace AbsoluteEngine.Mechanism;
 
 public interface IMechanismContainer : IBaseMechanism, IEnumerable<IBaseMechanism>, IHaveCustomName
 {

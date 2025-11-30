@@ -1,4 +1,4 @@
-﻿namespace EventEngine.Entity;
+﻿namespace AbsoluteEngine.Entity;
 public interface IEntityComponent : IBaseEntityComponent
 {
     public static abstract ComponentTypeId ComponentTypeId { get; set; }

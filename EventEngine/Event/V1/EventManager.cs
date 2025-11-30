@@ -1,8 +1,8 @@
 ﻿using ConcurrentCollections;
-using EventEngine.Entity;
+using AbsoluteEngine.Entity;
 using System.Collections.Concurrent;
 
-namespace EventEngine.Event.V1
+namespace AbsoluteEngine.Event.V1
 {
     public interface IEventExclusivitySync
     {

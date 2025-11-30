@@ -1,4 +1,4 @@
-﻿namespace EventEngine.Action
+﻿namespace AbsoluteEngine.Action
 {
     public interface IBaseEntityAction { }
 }

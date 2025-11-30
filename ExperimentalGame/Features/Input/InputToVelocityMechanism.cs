@@ -1,5 +1,5 @@
-﻿using EventEngine.Entity;
-using EventEngine.Mechanism;
+﻿using AbsoluteEngine.Entity;
+using AbsoluteEngine.Mechanism;
 using ExperimentalGame.Features.Physic;
 using ExperimentalGame.Other;
 using SFML.Base;

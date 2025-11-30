@@ -2,10 +2,10 @@
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Diagnostics.CodeAnalysis;
-using EventEngine.Action;
-using EventEngine.Ext;
+using AbsoluteEngine.Action;
+using AbsoluteEngine.Ext;
 
-namespace EventEngine.Entity;
+namespace AbsoluteEngine.Entity;
 
 
 public class ActionManager : IActionManager

@@ -1,6 +1,6 @@
 ﻿using System.Diagnostics.CodeAnalysis;
 
-namespace EventEngine.Ext;
+namespace AbsoluteEngine.Ext;
 
 public interface IMetaDictionary2<TKey1, TKey2, TValue>
     where TKey1 : notnull

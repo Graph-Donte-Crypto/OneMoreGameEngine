@@ -3,7 +3,7 @@ using SFML.System;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 
-namespace EventEngine.TestDrive
+namespace AbsoluteEngine.TestDrive
 {
     internal class Program
     {

@@ -1,7 +1,7 @@
-﻿using EventEngine.Action;
+﻿using AbsoluteEngine.Action;
 using System.Diagnostics.CodeAnalysis;
 
-namespace EventEngine.Entity;
+namespace AbsoluteEngine.Entity;
 
 public interface IActionManager
 {
