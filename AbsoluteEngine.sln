@@ -3,6 +3,8 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.10.35013.160
 MinimumVisualStudioVersion = 10.0.40219.1
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AbsoluteEngine.Core", "AbsoluteEngine.Core\AbsoluteEngine.Core.csproj", "{2CCC8C9D-DBAE-47B5-8301-81E0BE637F5F}"
+EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ExperimentalGame", "ExperimentalGame\ExperimentalGame.csproj", "{4735A776-ADDE-4AE6-92D2-0ED48877F0D0}"
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "SFML.Base", "SFML.Base\SFML.Base.csproj", "{8E50270E-53A7-4870-A5CA-6F1014DC69AD}"
@@ -11,9 +13,7 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EventEngine.TestDrive", "Ev
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SimpleDI", "SimpleDI\SimpleDI.csproj", "{5A0CC205-BB11-4201-8511-3C13C78C4EF7}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AbsoluteEngine.Core", "EventEngine\AbsoluteEngine.Core.csproj", "{0A780FD7-D29F-D97E-8AC0-A29BB3FCFAA7}"
-EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AbsoluteEngine.Presets", "AbsoluteEngine\AbsoluteEngine.Presets.csproj", "{8BD97CC4-FAD5-46C7-B519-4716056F1C6D}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AbsoluteEngine.Presets", "AbsoluteEngine\AbsoluteEngine.Presets.csproj", "{2B68A66D-35F8-DFDE-5324-DA2503BE337D}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -21,6 +21,10 @@ Global
 		Release|Any CPU = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{2CCC8C9D-DBAE-47B5-8301-81E0BE637F5F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2CCC8C9D-DBAE-47B5-8301-81E0BE637F5F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2CCC8C9D-DBAE-47B5-8301-81E0BE637F5F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2CCC8C9D-DBAE-47B5-8301-81E0BE637F5F}.Release|Any CPU.Build.0 = Release|Any CPU
 		{4735A776-ADDE-4AE6-92D2-0ED48877F0D0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{4735A776-ADDE-4AE6-92D2-0ED48877F0D0}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{4735A776-ADDE-4AE6-92D2-0ED48877F0D0}.Release|Any CPU.ActiveCfg = Release|Any CPU
@@ -37,14 +41,10 @@ Global
 		{5A0CC205-BB11-4201-8511-3C13C78C4EF7}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{5A0CC205-BB11-4201-8511-3C13C78C4EF7}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{5A0CC205-BB11-4201-8511-3C13C78C4EF7}.Release|Any CPU.Build.0 = Release|Any CPU
-		{0A780FD7-D29F-D97E-8AC0-A29BB3FCFAA7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{0A780FD7-D29F-D97E-8AC0-A29BB3FCFAA7}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{0A780FD7-D29F-D97E-8AC0-A29BB3FCFAA7}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{0A780FD7-D29F-D97E-8AC0-A29BB3FCFAA7}.Release|Any CPU.Build.0 = Release|Any CPU
-		{8BD97CC4-FAD5-46C7-B519-4716056F1C6D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{8BD97CC4-FAD5-46C7-B519-4716056F1C6D}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{8BD97CC4-FAD5-46C7-B519-4716056F1C6D}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{8BD97CC4-FAD5-46C7-B519-4716056F1C6D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2B68A66D-35F8-DFDE-5324-DA2503BE337D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2B68A66D-35F8-DFDE-5324-DA2503BE337D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2B68A66D-35F8-DFDE-5324-DA2503BE337D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2B68A66D-35F8-DFDE-5324-DA2503BE337D}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

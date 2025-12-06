@@ -7,7 +7,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\EventEngine\AbsoluteEngine.Core.csproj" />
+    <ProjectReference Include="..\AbsoluteEngine.Core\AbsoluteEngine.Core.csproj" />
     <ProjectReference Include="..\SFML.Base\SFML.Base.csproj" />
   </ItemGroup>
 

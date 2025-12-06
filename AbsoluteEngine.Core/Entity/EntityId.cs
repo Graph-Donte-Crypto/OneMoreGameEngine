@@ -1,7 +1,11 @@
 ﻿using System.Diagnostics.CodeAnalysis;
 
 namespace AbsoluteEngine.Entity;
-public record EntityId(Guid Guid);
+public record struct EntityId(Guid Guid)
+{
+    public override readonly int GetHashCode() => Guid.GetHashCode();
+    public override readonly string ToString() => Guid.ToString();
+}
 
 public readonly record struct EntityRef(EntityId EntityId, IEntityView View)
 {

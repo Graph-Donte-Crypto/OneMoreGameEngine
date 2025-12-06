@@ -1,7 +1,7 @@
 ﻿using AbsoluteEngine.Action;
 using AbsoluteEngine.Entity;
 using AbsoluteEngine.Mechanism;
-using ExperimentalGame.Components;
+using AbsoluteEngine.Presets;
 using ExperimentalGame.Features.AI;
 using ExperimentalGame.Features.Draw;
 using ExperimentalGame.Features.FDev;
@@ -11,92 +11,15 @@ using ExperimentalGame.Features.Misc.TTL;
 using ExperimentalGame.Features.Physic;
 using ExperimentalGame.Features.Weapon;
 using ExperimentalGame.Other;
-using SFML.Base;
 using SFML.Base.RealtimeDebug;
 using SFML.Graphics;
 using SFML.System;
 using SFML.Window;
 using System.ComponentModel;
 using System.Numerics;
-using static SFML.Graphics.Text;
 
 namespace ExperimentalGame
 {
-
-    public static class C
-    {
-        public const string DEFAULT_FONT = "DefaultFont";
-        public const string DEBUG_FONT = "DebugFont";
-
-        public static readonly Color ColorRB02 = DrawHelper.FromTo(Color.Red, Color.Blue, 0.2f);
-        public static readonly Color ColorRB04 = DrawHelper.FromTo(Color.Red, Color.Blue, 0.4f);
-        public static readonly Color ColorRB06 = DrawHelper.FromTo(Color.Red, Color.Blue, 0.6f);
-        public static readonly Color ColorRB08 = DrawHelper.FromTo(Color.Red, Color.Blue, 0.8f);
-
-        public static readonly Color ColorRG02 = DrawHelper.FromTo(Color.Red, Color.Green, 0.2f);
-        public static readonly Color ColorRG04 = DrawHelper.FromTo(Color.Red, Color.Green, 0.4f);
-        public static readonly Color ColorRG06 = DrawHelper.FromTo(Color.Red, Color.Green, 0.6f);
-        public static readonly Color ColorRG08 = DrawHelper.FromTo(Color.Red, Color.Green, 0.8f);
-
-        public static readonly Color ColorGB02 = DrawHelper.FromTo(Color.Green, Color.Blue, 0.2f);
-        public static readonly Color ColorGB04 = DrawHelper.FromTo(Color.Green, Color.Blue, 0.4f);
-        public static readonly Color ColorGB06 = DrawHelper.FromTo(Color.Green, Color.Blue, 0.6f);
-        public static readonly Color ColorGB08 = DrawHelper.FromTo(Color.Green, Color.Blue, 0.8f);
-    }
-
-
-    public static class SpawnSupport
-    {
-        public static EntityMutRef Player(IEntityManager manager)
-        {
-            return manager.AddEntity()
-                .PrototypeWith(new Prototypes.Physic
-                {
-                    Pos = (100, 0),
-                    Size = (20, 20)
-                })
-                .AddOrReplaceComponent(new HasInputControlComponent())
-                //.AddOrReplaceComponent(new ActionQueueComponent())
-                .AddOrReplaceComponent(new HasActionQueueComponent())
-                .AddOrReplaceComponent(new HasAITargetComponent())
-                .AddOrReplaceComponent(new ViewTargetComponent(10))
-                .AddOrReplaceComponent(new GroupComponent { GroupName = GroupComponent.Players })
-                .AddOrReplaceComponent(new WeaponControlComponent
-                {
-                    RoundsPerMinute = 600
-                });
-        }
-
-        public static EntityMutRef Custom(IEntityManager manager, Action<EntityRef, IMechanismIterationContext> update)
-        {
-            return manager.AddEntity()
-                .AddOrReplaceComponent(new FDevCustomUpdateComponent
-                {
-                    Update = update
-                });
-        }
-
-        public static EntityMutRef Enemy(IEntityManager manager, Vector2f pos, TimeSpan time)
-        {
-            return manager.AddEntity()
-                    .PrototypeWith(new Prototypes.Physic
-                    {
-                        Pos = pos,
-                        Size = (25, 25)
-                    })
-                    .AddOrReplaceComponent(new HealthComponent(100, 100, time))
-                    .AddOrReplaceComponent(new HasAIControlComponent())
-                    .AddOrReplaceComponent(new HasActionQueueComponent())
-                    .AddOrReplaceComponent(new IsDiesOnProjectileHitComponent())
-                    .AddOrReplaceComponent(new AnimatedSimpleComponent(TimeSpan.FromSeconds(1)))
-                    .AddOrReplaceComponent(new GroupComponent { GroupName = GroupComponent.DefaultEnemy })
-                    .AddOrReplaceComponent(new WeaponControlComponent
-                    {
-                        RoundsPerMinute = 200
-                    });
-        }
-    
-    }
 
     internal class Program
     {
@@ -249,8 +172,8 @@ namespace ExperimentalGame
                 .AddOrReplaceComponent(new ViewTargetComponent(3.5f));
                 
 
-            var enemy = SpawnSupport.Enemy(manager, new Vector2f(200, 200), TimeSpan.Zero);
-            var enemy2 = SpawnSupport.Enemy(manager, new Vector2f(500, 500), TimeSpan.Zero);
+            //var enemy = SpawnSupport.Enemy(manager, new Vector2f(200, 200), TimeSpan.Zero);
+            //var enemy2 = SpawnSupport.Enemy(manager, new Vector2f(500, 500), TimeSpan.Zero);
 
             var gameManager = new GameManager(
                 gameState,

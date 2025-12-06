@@ -1,4 +1,5 @@
 ﻿using AbsoluteEngine.Mechanism;
+using AbsoluteEngine.Presets;
 using SFML.Base;
 using SFML.Graphics;
 using SFML.Window;
@@ -21,7 +22,7 @@ namespace ExperimentalGame.Other
             ActionMechanismContainer = actions;
             DrawMechanismContainer = drawers;
             RenderWindow = CreateRenderWindow(defaultWindowsMode, RealInputEventKeeper);
-            gameState.Renderer = new Features.Draw.Renderer
+            gameState.Renderer = new Renderer
             {
                 Target = RenderWindow,
                 RenderStates = RenderStates.Default

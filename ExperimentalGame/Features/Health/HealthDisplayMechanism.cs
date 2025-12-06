@@ -1,5 +1,7 @@
 ﻿using AbsoluteEngine.Entity;
 using AbsoluteEngine.Mechanism;
+using AbsoluteEngine.Presets;
+using AbsoluteEngine.Presets.Animation;
 using ExperimentalGame.Features.Draw;
 using ExperimentalGame.Features.Physic;
 using ExperimentalGame.Other;
@@ -26,7 +28,7 @@ namespace ExperimentalGame.Features.Health
 
             foreach (var (_, health, pos, size) in context.Query<HealthComponent, PositionComponent, SizeComponent>())
             {
-                if (health.Health <= 0)
+                if (health.Health.Real() <= 0)
                     continue;
 
                 var p10h = size.Size.Y * 0.1f;
@@ -51,7 +53,7 @@ namespace ExperimentalGame.Features.Health
 
                 debugger?.Point();
 
-                var pHealth = AnimationLogic.Animate(health.Health.OldValue, health.Health.Value, HealthComponent.HealthAnimationTransform, AnimationLogic.Step(health.Time, HealthComponent.AnimationTime, context.CurrentTime));
+                var pHealth = health.Animated(context.CurrentTime);
                 var perc = (float)pHealth / health.MaxHealth;
                 rd = new Vector2f(pos.Position.X + size.Size.X * perc, pos.Position.Y - p10h) - halfSize;
 
