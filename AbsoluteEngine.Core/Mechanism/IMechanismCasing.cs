@@ -6,7 +6,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace AbsoluteEngine.Mechanism
+namespace AbsoluteEngine.Core.Mechanism
 {
     public interface IMechanismCasing
     {

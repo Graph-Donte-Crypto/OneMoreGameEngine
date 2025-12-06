@@ -1,5 +1,4 @@
-﻿using AbsoluteEngine.Entity;
-using ExperimentalGame.Components;
+﻿using AbsoluteEngine.Core.Entity;
 using ExperimentalGame.Features.Physic;
 using SFML.System;
 

@@ -1,6 +1,6 @@
 ﻿using System.Diagnostics.CodeAnalysis;
 
-namespace AbsoluteEngine.Event.V1;
+namespace AbsoluteEngine.Core;
 public class ComplexGuidEQ : IEqualityComparer<HashSet<Guid>>
 {
     public bool Equals(HashSet<Guid>? x, HashSet<Guid>? y)

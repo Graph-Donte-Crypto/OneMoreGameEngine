@@ -1,5 +1,5 @@
-﻿using AbsoluteEngine.Entity;
-using AbsoluteEngine.Mechanism;
+﻿using AbsoluteEngine.Core.Entity;
+using AbsoluteEngine.Core.Mechanism;
 
 namespace ExperimentalGame.Features.FDev
 {

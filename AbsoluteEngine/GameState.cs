@@ -1,5 +1,5 @@
-﻿using AbsoluteEngine.Entity;
-using AbsoluteEngine.Event.V1;
+﻿using AbsoluteEngine.Core.Entity;
+using AbsoluteEngine.Core.Event.V1;
 using SFML.Base;
 using SFML.Base.RealtimeDebug;
 using SFML.Base.Transforms;

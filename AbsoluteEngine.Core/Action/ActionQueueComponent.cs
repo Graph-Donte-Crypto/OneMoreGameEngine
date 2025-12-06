@@ -1,9 +1,8 @@
 ﻿using ConcurrentCollections;
-using AbsoluteEngine.Action;
-using AbsoluteEngine.Entity;
 using System.Collections.Concurrent;
+using AbsoluteEngine.Core.Entity;
 
-namespace ExperimentalGame.Components
+namespace AbsoluteEngine.Core.Action
 {
     public class HasActionQueueComponent : IEntityComponent<HasActionQueueComponent> { }
 

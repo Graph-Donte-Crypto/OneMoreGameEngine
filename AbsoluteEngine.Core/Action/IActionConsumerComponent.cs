@@ -1,7 +1,6 @@
-﻿using AbsoluteEngine.Entity;
-using AbsoluteEngine.Mechanism;
+﻿using AbsoluteEngine.Core.Entity;
 
-namespace AbsoluteEngine.Action
+namespace AbsoluteEngine.Core.Action
 {
     public class ActionConsumerComponent<T> : IEntityComponent<ActionConsumerComponent<T>>
         where T : IBaseEntityAction

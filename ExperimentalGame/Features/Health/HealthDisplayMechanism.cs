@@ -1,5 +1,5 @@
-﻿using AbsoluteEngine.Entity;
-using AbsoluteEngine.Mechanism;
+﻿using AbsoluteEngine.Core.Entity;
+using AbsoluteEngine.Core.Mechanism;
 using AbsoluteEngine.Presets;
 using AbsoluteEngine.Presets.Animation;
 using ExperimentalGame.Features.Draw;

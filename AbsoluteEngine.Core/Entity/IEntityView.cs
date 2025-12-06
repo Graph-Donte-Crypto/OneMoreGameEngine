@@ -1,7 +1,7 @@
-﻿using AbsoluteEngine.Action;
+﻿using AbsoluteEngine.Core.Action;
 using System.Diagnostics.CodeAnalysis;
 
-namespace AbsoluteEngine.Entity;
+namespace AbsoluteEngine.Core.Entity;
 
 public interface IActionManager
 {
@@ -50,11 +50,11 @@ public static class IEntityViewExt
         => new EntityQuery { Types = types, View = view};
     public static IEntityQuery Should<T1>(this IEntityView view)
         where T1 : IEntityComponent
-        => Should(view, T1.ComponentTypeId);
+        => view.Should(T1.ComponentTypeId);
     public static IEntityQuery Should<T1, T2>(this IEntityView view)
         where T1 : IEntityComponent
         where T2 : IEntityComponent
-        => Should(view, T1.ComponentTypeId, T2.ComponentTypeId);
+        => view.Should(T1.ComponentTypeId, T2.ComponentTypeId);
 
     public static IEnumerable<(EntityRef entity, T1 c1)> Query<T1>(this IEntityView view)
         where T1 : IEntityComponent

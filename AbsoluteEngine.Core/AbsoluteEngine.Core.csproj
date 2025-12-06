@@ -10,8 +10,4 @@
     <PackageReference Include="ConcurrentHashSet" Version="1.3.0" />
   </ItemGroup>
 
-  <ItemGroup>
-    <Folder Include="Event\V2\" />
-  </ItemGroup>
-
 </Project>

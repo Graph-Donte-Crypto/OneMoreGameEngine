@@ -1,4 +1,4 @@
-﻿using AbsoluteEngine.Entity;
+﻿using AbsoluteEngine.Core.Entity;
 using AbsoluteEngine.Presets.Animation;
 using AbsoluteEngine.Presets.Animation.Impls;
 using ExperimentalGame.Features.Draw;

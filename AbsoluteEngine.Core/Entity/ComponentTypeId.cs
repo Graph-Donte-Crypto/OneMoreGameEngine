@@ -1,2 +1,2 @@
-﻿namespace AbsoluteEngine.Entity;
-public record ComponentTypeId(Guid Guid);
+﻿namespace AbsoluteEngine.Core.Entity;
+public record struct ComponentTypeId(Guid Guid);

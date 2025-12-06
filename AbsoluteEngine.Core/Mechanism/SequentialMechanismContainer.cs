@@ -1,6 +1,6 @@
 ﻿using System.Collections;
 
-namespace AbsoluteEngine.Mechanism;
+namespace AbsoluteEngine.Core.Mechanism;
 
 public class SequentialMechanismContainer(string name) : IMechanismContainer
 {

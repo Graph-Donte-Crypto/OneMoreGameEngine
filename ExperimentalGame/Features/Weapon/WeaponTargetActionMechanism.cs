@@ -1,7 +1,7 @@
-﻿using AbsoluteEngine.Entity;
-using AbsoluteEngine.Mechanism;
+﻿using AbsoluteEngine.Core.Action;
+using AbsoluteEngine.Core.Entity;
+using AbsoluteEngine.Core.Mechanism;
 using ExperimentalGame.Actions;
-using ExperimentalGame.Components;
 using ExperimentalGame.Features.Misc.TTL;
 using ExperimentalGame.Features.Physic;
 using ExperimentalGame.Other;

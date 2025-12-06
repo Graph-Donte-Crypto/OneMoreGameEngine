@@ -1,4 +1,4 @@
-﻿using AbsoluteEngine.Entity;
+﻿using AbsoluteEngine.Core.Entity;
 
 namespace ExperimentalGame.Features.Health
 {

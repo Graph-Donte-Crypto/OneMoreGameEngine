@@ -1,7 +1,7 @@
-﻿using AbsoluteEngine.Entity;
-using AbsoluteEngine.Mechanism;
+﻿using AbsoluteEngine.Core.Action;
+using AbsoluteEngine.Core.Entity;
+using AbsoluteEngine.Core.Mechanism;
 using ExperimentalGame.Actions;
-using ExperimentalGame.Components;
 using ExperimentalGame.Other;
 using SFML.Base;
 using SFML.Window;

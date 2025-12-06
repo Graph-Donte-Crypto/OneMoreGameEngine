@@ -1,6 +1,6 @@
 ﻿using System.Net.Sockets;
-using AbsoluteEngine.Event.V1;
-namespace EventEngine;
+
+namespace AbsoluteEngine.Core;
 public static class ClassId
 {
     static readonly DoubleLockedDictionary<HashSet<Guid>, Guid> ComplexTypes = new(ComplexGuidEQ.Instance);

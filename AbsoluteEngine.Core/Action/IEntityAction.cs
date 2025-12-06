@@ -1,4 +1,4 @@
-﻿namespace AbsoluteEngine.Action
+﻿namespace AbsoluteEngine.Core.Action
 {
     public interface IEntityAction : IBaseEntityAction
     {

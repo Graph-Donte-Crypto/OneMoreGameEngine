@@ -1,6 +1,6 @@
 ﻿using System.Collections;
 
-namespace AbsoluteEngine.Mechanism;
+namespace AbsoluteEngine.Core.Mechanism;
 
 public class ParallelMechanismContainer(string name) : IMechanismContainer
 {

@@ -1,4 +1,4 @@
-﻿using AbsoluteEngine.Entity;
+﻿using AbsoluteEngine.Core.Entity;
 using ExperimentalGame.Other;
 using SFML.System;
 

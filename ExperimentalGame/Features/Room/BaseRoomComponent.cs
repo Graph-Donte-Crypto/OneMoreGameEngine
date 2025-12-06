@@ -1,4 +1,4 @@
-﻿using AbsoluteEngine.Entity;
+﻿using AbsoluteEngine.Core.Entity;
 using SFML.System;
 using System;
 using System.Collections.Generic;

@@ -1,4 +1,4 @@
-﻿using AbsoluteEngine.Entity;
+﻿using AbsoluteEngine.Core.Entity;
 using System.Reflection.Metadata.Ecma335;
 
 namespace ExperimentalGame.Features.Weapon

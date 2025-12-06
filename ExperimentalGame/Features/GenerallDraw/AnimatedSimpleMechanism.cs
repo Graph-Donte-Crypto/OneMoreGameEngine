@@ -1,6 +1,4 @@
-﻿using AbsoluteEngine.Entity;
-using AbsoluteEngine.Mechanism;
-using ExperimentalGame.Features.Physic;
+﻿using ExperimentalGame.Features.Physic;
 using ExperimentalGame.Other;
 using SFML.Graphics;
 using SFML.System;
@@ -13,6 +11,8 @@ using System.Text;
 using System.Threading.Tasks;
 using AbsoluteEngine.Presets.Animation;
 using AbsoluteEngine.Presets;
+using AbsoluteEngine.Core.Entity;
+using AbsoluteEngine.Core.Mechanism;
 
 namespace ExperimentalGame.Features.Draw
 {

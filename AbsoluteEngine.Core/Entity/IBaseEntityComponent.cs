@@ -1,2 +1,2 @@
-﻿namespace AbsoluteEngine.Entity;
+﻿namespace AbsoluteEngine.Core.Entity;
 public interface IBaseEntityComponent { }

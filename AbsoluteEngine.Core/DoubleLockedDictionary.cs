@@ -1,4 +1,4 @@
-﻿namespace EventEngine;
+﻿namespace AbsoluteEngine.Core;
 
 public class DoubleLockedDictionary<TKey, TValue>(IDictionary<TKey, TValue> collection) : DoubleLocker
     where TKey : notnull

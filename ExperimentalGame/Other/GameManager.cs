@@ -1,4 +1,4 @@
-﻿using AbsoluteEngine.Mechanism;
+﻿using AbsoluteEngine.Core.Mechanism;
 using AbsoluteEngine.Presets;
 using SFML.Base;
 using SFML.Graphics;

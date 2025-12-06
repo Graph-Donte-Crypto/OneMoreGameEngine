@@ -1,4 +1,4 @@
-﻿namespace EventEngine;
+﻿namespace AbsoluteEngine.Core;
 
 public class DoubleLocker
 {

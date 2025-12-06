@@ -1,13 +1,9 @@
 ﻿using ConcurrentCollections;
-using AbsoluteEngine.Entity;
 using System.Collections.Concurrent;
+using AbsoluteEngine.Core.Entity;
 
-namespace AbsoluteEngine.Event.V1
+namespace AbsoluteEngine.Core.Event.V1
 {
-    public interface IEventExclusivitySync
-    {
-        public bool TryExclusivelyTake(IEvent @event);
-    }
     public interface IEventQueue
     {
         public void Enqueue(IEvent e);
@@ -22,12 +18,7 @@ namespace AbsoluteEngine.Event.V1
         public Guid EventId { get; set; } = Guid.NewGuid();
     }
 
-    public static class IEventExt
-    {
-        public static bool TryExclusiveTake(this IEvent ev, IEventExclusivitySync exclusivitySync)
-            => exclusivitySync.TryExclusivelyTake(ev);
-    }
-    public class EventManager : IEventQueue, IEventExclusivitySync
+    public class EventManager : IEventQueue
     {
         public List<IEventProducer> Producers { get; } = [];
         public List<IEventConsumer> Consumers { get; } = [];
@@ -35,21 +26,16 @@ namespace AbsoluteEngine.Event.V1
         protected ConcurrentBag<IEvent> eventStorage = [];
         public ConcurrentBag<IEvent> Events => eventStorage;
         //public ConcurrentHashSet<(Guid eventId, Guid consumerId)> ProcessHashSet { get; } = [];
-        public ConcurrentHashSet<Guid> ExclusivelyTakedEvents { get; } = [];
 
         public void Iteration(IEntityView entityView, IEntityManager entityManager)
         {
-            eventStorage ??= [];
             eventStorage.Clear();
-            ExclusivelyTakedEvents.Clear();
-            //ProcessHashSet.Clear();
-
 
             var eventProducerContext = new EventProducerContext(entityView, this);
 
             Parallel.ForEach(Producers, producer => producer.CreateEvents(eventProducerContext));
 
-            var eventConsumerContext = new EventConsumerContext(entityView, entityManager, this, this);
+            var eventConsumerContext = new EventConsumerContext(entityView, entityManager, this);
 
             while (!Events.IsEmpty)
             {
@@ -65,12 +51,8 @@ namespace AbsoluteEngine.Event.V1
 
                 localEventStorage.Clear();
             }
-
         }
 
         void IEventQueue.Enqueue(IEvent e) => Events.Add(e);
-
-        bool IEventExclusivitySync.TryExclusivelyTake(IEvent @event)
-            => ExclusivelyTakedEvents.Add(@event.EventId);
     }
 }
