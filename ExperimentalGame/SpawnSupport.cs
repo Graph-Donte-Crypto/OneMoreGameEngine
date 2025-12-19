@@ -27,11 +27,7 @@ namespace ExperimentalGame
                 .AddOrReplaceComponent(new HasActionQueueComponent())
                 .AddOrReplaceComponent(new HasAITargetComponent())
                 .AddOrReplaceComponent(new ViewTargetComponent(10))
-                .AddOrReplaceComponent(new GroupComponent { GroupName = GroupComponent.Players })
-                .AddOrReplaceComponent(new WeaponControlComponent
-                {
-                    RoundsPerMinute = 600
-                });
+                .AddOrReplaceComponent(new GroupComponent { GroupName = GroupComponent.Players });
         }
 
         public static EntityMutRef Custom(IEntityManager manager, Action<EntityRef, IMechanismIterationContext> update)
@@ -56,11 +52,7 @@ namespace ExperimentalGame
                     .AddOrReplaceComponent(new HasActionQueueComponent())
                     .AddOrReplaceComponent(new IsDiesOnProjectileHitComponent())
                     .AddOrReplaceComponent(new AnimatedSimpleComponent(TimeSpan.FromSeconds(1)))
-                    .AddOrReplaceComponent(new GroupComponent { GroupName = GroupComponent.DefaultEnemy })
-                    .AddOrReplaceComponent(new WeaponControlComponent
-                    {
-                        RoundsPerMinute = 200
-                    });
+                    .AddOrReplaceComponent(new GroupComponent { GroupName = GroupComponent.DefaultEnemy });
         }
     
     }

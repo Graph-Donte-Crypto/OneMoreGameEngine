@@ -1,11 +1,23 @@
 ﻿using System.Diagnostics.CodeAnalysis;
 
 namespace AbsoluteEngine.Core.Ext;
-
+/// <summary>
+/// Pair of <see cref="TKey1"/> and <see cref="TKey2"/> -> one <see cref="TValue"/>
+/// <br/>
+/// Have Indexes: <br/>
+///   - <see cref="TKey1"/> to many <see cref="TKey2"/> <br/>
+///   - <see cref="TKey2"/> to many <see cref="TKey1"/>
+/// </summary>
+/// <typeparam name="TKey1"></typeparam>
+/// <typeparam name="TKey2"></typeparam>
+/// <typeparam name="TValue"></typeparam>
 public interface IMetaDictionary2<TKey1, TKey2, TValue>
     where TKey1 : notnull
     where TKey2 : notnull
 {
+    IReadOnlyDictionary<TKey1, HashSet<TKey2>> IndexPK1();
+    IReadOnlyDictionary<TKey2, HashSet<TKey1>> IndexPK2();
+
     void Remove(TKey1 key);
     void Remove(TKey2 key);
     void Remove(TKey1 key1, TKey2 key2);

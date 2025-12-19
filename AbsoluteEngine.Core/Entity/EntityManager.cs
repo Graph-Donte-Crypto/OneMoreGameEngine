@@ -2,31 +2,9 @@
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Diagnostics.CodeAnalysis;
-using AbsoluteEngine.Core.Action;
 using AbsoluteEngine.Core.Ext;
 
 namespace AbsoluteEngine.Core.Entity;
-
-
-public class ActionManager : IActionManager
-{
-    protected readonly MetaDictionary2<EntityId, EntityActionTypeId, IBaseEntityAction> EntityAndActions = new();
-
-    public void AddEntityAction<T>(EntityId entity, T entityComponent) where T : IEntityAction
-    {
-        EntityAndActions.Add(entity, T.EntityActionTypeId, entityComponent);
-    }
-
-    public IEnumerable<T> GetEntityActions<T>(EntityId entityId) where T : IEntityAction
-    {
-        return EntityAndActions[entityId].Select(actionId => (T)EntityAndActions[entityId, actionId]);
-    }
-
-    public void Iteration()
-    {
-        EntityAndActions.SoftClear();
-    }
-}
 
 public class EntityManager
     : IEntityView, IEntityManager
@@ -84,21 +62,33 @@ public class EntityManager
         TempEntityAndComponents.Clear();
     }
 
-    protected readonly IMetaDictionary2<EntityId, ComponentTypeId, IBaseEntityComponent> EntityAndComponents = new MetaDictionary2<EntityId, ComponentTypeId, IBaseEntityComponent>();
-    protected readonly IMetaDictionary2<EntityId, ComponentTypeId, IBaseEntityComponent> TempEntityAndComponents = new MetaDictionary2<EntityId, ComponentTypeId, IBaseEntityComponent>();
+    /*
+    EntityId -> N Component
+    EntityId -> N ComponentTypeId
+    ComponentTypeId -> N EntityId
+    ComponentTypeId -> N Component
+    Component -> 1 EntityId
+    Component -> 1 ComponentTypeId
+
+    (EntityId, ComponentTypeId) -> 1 Component
+    (EntityId, Component) -> 1 ComponentTypeId
+    (ComponentTypeId, Component) -> 1 EntityId
+    */
+    protected readonly IMetaDictionary2<EntityId, ComponentTypeId, IInternalEntityComponent> EntityAndComponents = new MetaDictionary2<EntityId, ComponentTypeId, IInternalEntityComponent>();
+    protected readonly IMetaDictionary2<EntityId, ComponentTypeId, IInternalEntityComponent> TempEntityAndComponents = new MetaDictionary2<EntityId, ComponentTypeId, IInternalEntityComponent>();
     protected void InternalRemoveEntity(EntityId entityId) 
         => EntityAndComponents.Remove(entityId);
 
     protected void InternalAddEntity(EntityId entityId) 
         => EntityAndComponents.Add(entityId);
 
-    protected void InternalAddTempEntityComponent(EntityId entityId, ComponentTypeId componentTypeId, IBaseEntityComponent component) 
+    protected void InternalAddTempEntityComponent(EntityId entityId, ComponentTypeId componentTypeId, IInternalEntityComponent component) 
         => TempEntityAndComponents.Add(entityId, componentTypeId, component);
 
-    protected void InternalAddNormalEntityComponent(EntityId entityId, ComponentTypeId componentTypeId, IBaseEntityComponent component) 
+    protected void InternalAddNormalEntityComponent(EntityId entityId, ComponentTypeId componentTypeId, IInternalEntityComponent component) 
         => EntityAndComponents.Add(entityId, componentTypeId, component);
 
-    protected void InternalAddEntityComponent(EntityId entityId, ComponentTypeId componentTypeId, IBaseEntityComponent component)
+    protected void InternalAddEntityComponent(EntityId entityId, ComponentTypeId componentTypeId, IInternalEntityComponent component)
     {
         if (TempEntityAndComponents.Contains(entityId))
         {
@@ -133,7 +123,7 @@ public class EntityManager
 
     public bool TryGetEntityComponent<T>(EntityId entityId, [NotNullWhen(true)] out T? value) where T : IEntityComponent
     {
-        var res = EntityAndComponents.TryGetValue(entityId, T.ComponentTypeId, out IBaseEntityComponent? component);
+        var res = EntityAndComponents.TryGetValue(entityId, T.ComponentTypeId, out IInternalEntityComponent? component);
         value = (T?)component;
         return res;
 

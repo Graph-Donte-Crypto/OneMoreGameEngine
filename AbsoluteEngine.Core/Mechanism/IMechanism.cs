@@ -53,14 +53,14 @@ public class MechanismIterationContext : IMechanismIterationContext
     public EntityMutRef AddEntity() 
         => Manager.AddEntity();
 
-    public void AddEntityAction<T>(EntityId entity, T entityComponent) where T : IEntityAction
-        => Action.AddEntityAction(entity, entityComponent);
+    public void Add<T>(EntityId entity, T entityComponent) where T : IEntityAction
+        => Action.Add(entity, entityComponent);
 
     public void AddOrReplaceEntityComponent<T>(EntityId entity, T entityComponent) where T : IEntityComponent
         => Manager.AddOrReplaceEntityComponent(entity, entityComponent);
 
-    public IEnumerable<T> GetEntityActions<T>(EntityId entityId) where T : IEntityAction
-        => Action.GetEntityActions<T>(entityId);
+    public IEnumerable<T> Get<T>(EntityId entityId) where T : IEntityAction
+        => Action.Get<T>(entityId);
 
     public T GetEntityComponentUnsafe<T>(EntityId entity) where T : IEntityComponent
         => View.GetEntityComponentUnsafe<T>(entity);

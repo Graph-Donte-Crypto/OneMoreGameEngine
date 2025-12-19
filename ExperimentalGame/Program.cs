@@ -9,7 +9,9 @@ using ExperimentalGame.Features.Input;
 using ExperimentalGame.Features.Misc.TTL;
 using ExperimentalGame.Features.Physic;
 using ExperimentalGame.Features.Weapon;
+using ExperimentalGame.Features.Weapon.Constructor;
 using ExperimentalGame.Other;
+using Newtonsoft.Json;
 using SFML.Base.RealtimeDebug;
 using SFML.Graphics;
 using SFML.System;
@@ -26,6 +28,24 @@ namespace ExperimentalGame
         {
             Directory.SetCurrentDirectory(AppDomain.CurrentDomain.BaseDirectory);
 
+            /*
+            var weapon = new Weapon([
+                new WeaponPart {
+                    Traits = new() {
+                        { WeaponTrait.Урон, WeaponTraitMod.New(10, 1.5) },
+                        { WeaponTrait.Скорострельность, WeaponTraitMod.NewMultiplicative(1.5) },
+                        { WeaponTrait.Разброс, WeaponTraitMod.NewAdditive(5) },
+                    }
+                },
+                new WeaponPart {
+                    Traits = new() {
+                        { WeaponTrait.Урон, WeaponTraitMod.NewMultiplicative(1.1) },
+                        { WeaponTrait.КолвоСнарядов, WeaponTraitMod.NewMultiplicative(1.5) },
+                        { WeaponTrait.Отдача, WeaponTraitMod.NewMultiplicative(2) },
+                    }
+                }
+            ]);
+            */
             Console.WriteLine("{0} - {1}", nameof(Shader.IsAvailable), Shader.IsAvailable);
             Console.WriteLine("{0} - {1}", nameof(Shader.IsGeometryAvailable), Shader.IsGeometryAvailable);
 
@@ -70,7 +90,6 @@ namespace ExperimentalGame
                 {
                     new InputToVelocityMechanism(() => gameState.Input),
                     new InputToActionMechanism(() => gameState.Input, () => gameState.Mouse),
-                    new WeaponControlMechanism(),
                     new AIInputToActionMechanism()
                 },
 
@@ -84,7 +103,6 @@ namespace ExperimentalGame
                 },
 
                 //new ActionApplyMechanism(),
-                new WeaponTargetActionMechanism(),
                 new DiesOnProjectileHitMechanism(() => gameState.Debugger),
 
                 new ParallelMechanismContainer("End stuff")

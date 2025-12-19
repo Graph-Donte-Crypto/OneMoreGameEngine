@@ -10,7 +10,4 @@ namespace AbsoluteEngine.Core.Event.V2
     public record struct EventTypeId(Guid Guid);
 }
 
-public interface IEventQueue
-{
-    public void Enqueue(IEvent e);
-}
+

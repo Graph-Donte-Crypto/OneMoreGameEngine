@@ -5,15 +5,14 @@ namespace AbsoluteEngine.Core.Entity;
 
 public interface IActionManager
 {
-    public void AddEntityAction<T>(EntityId entity, T entityComponent)
+    public void Add<T>(EntityId entity, T entityComponent)
         where T : IEntityAction;
     //На сущности нужна class метка
     //Механизм по комбинации class метка + IEntityAction сможет выполнить код
     //
 
-    public IEnumerable<T> GetEntityActions<T>(EntityId entityId)
+    public IEnumerable<T> Get<T>(EntityId entityId)
         where T : IEntityAction;
-
 }
 
 public interface IEntityView

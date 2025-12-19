@@ -24,7 +24,7 @@ namespace ExperimentalGame.Features.Input
             foreach (var entityId in context.Should<HasActionQueueComponent, HasInputControlComponent>().Query())
             {
                 if (input.KeyPressing[Mouse.Button.Left])
-                    context.AddEntityAction(entityId, new TargetAction { InGamePosition = mouse.InWorld });
+                    context.Add(entityId, new TargetAction { InGamePosition = mouse.InWorld });
             }
         }
     }

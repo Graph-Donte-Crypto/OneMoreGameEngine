@@ -2,6 +2,7 @@
 
 namespace AbsoluteEngine.Core.Ext;
 
+/// <inheritdoc cref="IMetaDictionary2{TKey1, TKey2, TValue}"/>
 public class MetaDictionary2<TKey1, TKey2, TValue> : IMetaDictionary2<TKey1, TKey2, TValue>
     where TKey1 : notnull
     where TKey2 : notnull
@@ -12,6 +13,10 @@ public class MetaDictionary2<TKey1, TKey2, TValue> : IMetaDictionary2<TKey1, TKe
 
     public readonly Dictionary<TKey1, HashSet<TKey2>> PK1Index = [];
     public readonly Dictionary<TKey2, HashSet<TKey1>> PK2Index = [];
+
+    public IReadOnlyDictionary<TKey1, HashSet<TKey2>> IndexPK1() => PK1Index;
+    public IReadOnlyDictionary<TKey2, HashSet<TKey1>> IndexPK2() => PK2Index;
+
 
     public TValue this[TKey1 key1, TKey2 key2]
     {
@@ -64,19 +69,8 @@ public class MetaDictionary2<TKey1, TKey2, TValue> : IMetaDictionary2<TKey1, TKe
 
     }
 
-    public static ISet<TIKey2> EnsureGet<TIKey1, TIKey2>(TIKey1 key, IDictionary<TIKey1, HashSet<TIKey2>> meta)
-        where TIKey1 : notnull
-        where TIKey2 : notnull
-    {
-        if (!meta.TryGetValue(key, out var fk2index))
-        {
-            fk2index = [];
-            meta.Add(key, fk2index);
-        }
-        return fk2index;
-    }
-    public ISet<TKey2> EnsureGet(TKey1 key1) => EnsureGet(key1, PK1Index);
-    public ISet<TKey1> EnsureGet(TKey2 key2) => EnsureGet(key2, PK2Index);
+    public ISet<TKey2> EnsureGet(TKey1 key1) => PK1Index.EnsureGet(key1);
+    public ISet<TKey1> EnsureGet(TKey2 key2) => PK2Index.EnsureGet(key2);
 
     public void Add(TKey1 key1, TKey2 key2, TValue value)
     {
@@ -84,13 +78,9 @@ public class MetaDictionary2<TKey1, TKey2, TValue> : IMetaDictionary2<TKey1, TKe
         _ = EnsureGet(key2).Add(key1);
         Values[(key1, key2)] = value;
     }
-    public static void JustEnsure<TIKey1, TIKey2>(TIKey1 key, IDictionary<TIKey1, HashSet<TIKey2>> meta)
-        where TIKey1 : notnull
-        where TIKey2 : notnull
-        => EnsureGet(key, meta);
 
-    public void Add(TKey1 key1) => JustEnsure(key1, PK1Index);
-    public void Add(TKey2 key2) => JustEnsure(key2, PK2Index);
+    public void Add(TKey1 key1) => PK1Index.JustEnsure(key1);
+    public void Add(TKey2 key2) => PK2Index.JustEnsure(key2);
 
     public bool Contains(TKey1 key) => PK1Index.ContainsKey(key);
     public bool Contains(TKey2 key) => PK2Index.ContainsKey(key);
@@ -116,7 +106,21 @@ public class MetaDictionary2<TKey1, TKey2, TValue> : IMetaDictionary2<TKey1, TKe
         Values.Clear();
     }
 
-    public static IEnumerable<TIKey1> Query<TIKey1, TIKey2>(Dictionary<TIKey2, HashSet<TIKey1>> index, params TIKey2[] keys)
+    public IEnumerable<TKey1> Query(params TKey2[] keys)
+        => PK2Index.QueryAnd(keys);
+    public IEnumerable<TKey2> Query(params TKey1[] keys)
+        => PK1Index.QueryAnd(keys);
+
+    public bool TryGetValue(TKey1 key1, TKey2 key2, [NotNullWhen(true)] out TValue? value)
+        => Values.TryGetValue((key1, key2), out value);
+}
+
+public static class QueryExt
+{
+    public static IEnumerable<TIKey1> QueryAnd<TIKey1, TIKey2>(
+        this IReadOnlyDictionary<TIKey2, HashSet<TIKey1>> index, 
+        params TIKey2[] keys
+    )
         where TIKey1 : notnull
         where TIKey2 : notnull
     {
@@ -139,13 +143,20 @@ public class MetaDictionary2<TKey1, TKey2, TValue> : IMetaDictionary2<TKey1, TKe
 
     }
 
-    public IEnumerable<TKey1> Query(params TKey2[] keys)
-        => Query(PK2Index, keys);
-    public IEnumerable<TKey2> Query(params TKey1[] keys)
-        => Query(PK1Index, keys);
+    public static ISet<TIKey2> EnsureGet<TIKey1, TIKey2>(this IDictionary<TIKey1, HashSet<TIKey2>> index, TIKey1 key)
+        where TIKey1 : notnull
+        where TIKey2 : notnull
+    {
+        if (!index.TryGetValue(key, out var fk2index))
+        {
+            fk2index = [];
+            index.Add(key, fk2index);
+        }
+        return fk2index;
+    }
 
-    public bool TryGetValue(TKey1 key1, TKey2 key2, [NotNullWhen(true)] out TValue? value)
-        => Values.TryGetValue((key1, key2), out value);
-
-    
+    public static void JustEnsure<TIKey1, TIKey2>(this IDictionary<TIKey1, HashSet<TIKey2>> meta, TIKey1 key)
+        where TIKey1 : notnull
+        where TIKey2 : notnull
+        => meta.EnsureGet(key);
 }

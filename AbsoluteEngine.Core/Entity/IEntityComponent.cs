@@ -1,5 +1,5 @@
 ﻿namespace AbsoluteEngine.Core.Entity;
-public interface IEntityComponent : IBaseEntityComponent
+public interface IEntityComponent : IInternalEntityComponent
 {
     public static abstract ComponentTypeId ComponentTypeId { get; set; }
     public static abstract string CommonName { get; set; }

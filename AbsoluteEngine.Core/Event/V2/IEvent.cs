@@ -6,16 +6,16 @@ using System.Threading.Tasks;
 
 namespace AbsoluteEngine.Core.Event.V2
 {
-    public interface IBaseEvent
+    public interface IEvent : IInternalEvent
     {
         public static abstract EventTypeId EventTypeId { get; set; }
         public static abstract string CommonName { get; set; }
     }
 
-    public interface IBaseEvent<TSelf> : IBaseEvent
-        where TSelf : IBaseEvent<TSelf>
+    public interface IEvent<TSelf> : IEvent
+        where TSelf : IEvent<TSelf>
     {
-        static EventTypeId IBaseEvent.EventTypeId { get; set; } = new(Guid.NewGuid());
-        static string IBaseEvent.CommonName { get; set; } = typeof(TSelf).Name;
+        static EventTypeId IEvent.EventTypeId { get; set; } = new(Guid.NewGuid());
+        static string IEvent.CommonName { get; set; } = typeof(TSelf).Name;
     }
 }

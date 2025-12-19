@@ -1,4 +1,4 @@
 ﻿namespace AbsoluteEngine.Core.Action
 {
-    public record EntityActionTypeId(Guid Guid);
+    public record struct EntityActionTypeId(Guid Guid);
 }

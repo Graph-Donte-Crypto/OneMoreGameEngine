@@ -16,7 +16,7 @@ namespace ExperimentalGame.Features.AI
             {
                 foreach (var targetPos in pos)
                 {
-                    context.AddEntityAction(entityId, new TargetAction { InGamePosition = targetPos.Position });
+                    context.Add(entityId, new TargetAction { InGamePosition = targetPos.Position });
                 }
             }
         }

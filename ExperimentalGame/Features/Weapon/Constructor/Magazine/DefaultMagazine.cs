@@ -4,7 +4,9 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace AbsoluteEngine.Core.Event.V2
+namespace ExperimentalGame.Features.Weapon.Constructor.Magazine
 {
-    public interface IInternalEventQueue { }
+    internal class DefaultMagazine
+    {
+    }
 }
