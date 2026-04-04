@@ -22,6 +22,8 @@ namespace AbsoluteEngine.Core.Mechanism
         public static readonly DefaultMechanismCasing Instance = new();
     }
 
+
+
     public class MeasureMechanismCasing : IMechanismCasing
     {
         public Stopwatch Stopwatch = Stopwatch.StartNew();
@@ -36,6 +38,7 @@ namespace AbsoluteEngine.Core.Mechanism
 
             public const int Frames = 120;
             public const long FramesN = Frames * (Frames + 1);
+            public const long FramesN2 = FramesN / 2;
 
             public TimeSpan[] Measures = new TimeSpan[Frames];
 
@@ -49,7 +52,14 @@ namespace AbsoluteEngine.Core.Mechanism
                 TotalTime += currentTime;
                 IterationCounts += 1;
                 TotalMean = TotalTime / IterationCounts;
-                SlidingMean = TimeSpan.FromTicks(Measures.Sum(x => x.Ticks) / Frames);
+                long sum = 0;
+                for (int i = 0; i < Frames; i++)
+                {
+                    var pos = (IterationCounts + Frames - i) % Frames;
+                    sum += Measures[pos].Ticks * (Frames - i);
+                }
+
+                SlidingMean = TimeSpan.FromTicks(sum / FramesN2);
             }
 
             public MechanismMeasure(IBaseMechanism baseMechanism)

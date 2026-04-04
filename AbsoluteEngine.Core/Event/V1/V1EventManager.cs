@@ -4,27 +4,27 @@ using AbsoluteEngine.Core.Entity;
 
 namespace AbsoluteEngine.Core.Event.V1
 {
-    public interface IEventQueue
+    public interface IV1EventQueue
     {
-        public void Enqueue(IEvent e);
+        public void Enqueue(IV1Event e);
     }
 
-    public interface IEvent
+    public interface IV1Event
     {
         public Guid EventId { get; set; }
     }
-    public abstract class AEvent : IEvent
+    public abstract class AV1Event : IV1Event
     {
         public Guid EventId { get; set; } = Guid.NewGuid();
     }
 
-    public class EventManager : IEventQueue
+    public class V1EventManager : IV1EventQueue
     {
         public List<IEventProducer> Producers { get; } = [];
         public List<IEventConsumer> Consumers { get; } = [];
 
-        protected ConcurrentBag<IEvent> eventStorage = [];
-        public ConcurrentBag<IEvent> Events => eventStorage;
+        protected ConcurrentBag<IV1Event> eventStorage = [];
+        public ConcurrentBag<IV1Event> Events => eventStorage;
         //public ConcurrentHashSet<(Guid eventId, Guid consumerId)> ProcessHashSet { get; } = [];
 
         public void Iteration(IEntityView entityView, IEntityManager entityManager)
@@ -39,7 +39,7 @@ namespace AbsoluteEngine.Core.Event.V1
 
             while (!Events.IsEmpty)
             {
-                ConcurrentBag<IEvent> localEventStorage = Interlocked.Exchange(ref eventStorage, []);
+                ConcurrentBag<IV1Event> localEventStorage = Interlocked.Exchange(ref eventStorage, []);
 
                 Parallel.ForEach(Consumers, consumer =>
                 {
@@ -53,6 +53,6 @@ namespace AbsoluteEngine.Core.Event.V1
             }
         }
 
-        void IEventQueue.Enqueue(IEvent e) => Events.Add(e);
+        void IV1EventQueue.Enqueue(IV1Event e) => Events.Add(e);
     }
 }

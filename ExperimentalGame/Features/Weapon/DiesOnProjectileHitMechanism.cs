@@ -4,9 +4,13 @@ using ExperimentalGame.Features.Physic;
 using SFML.Base;
 using SFML.Base.RealtimeDebug;
 using SFML.Graphics;
+using SFML.System;
+using System.Diagnostics.CodeAnalysis;
 
 namespace ExperimentalGame.Features.Weapon
 {
+    
+         
     public class DiesOnProjectileHitMechanism(Func<IRealtimeDebugger?> debugger) : IMechanism
     {
         public Func<IRealtimeDebugger?> Debugger { get; } = debugger;

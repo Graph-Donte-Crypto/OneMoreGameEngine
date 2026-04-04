@@ -6,14 +6,18 @@ namespace SFML.Base.RealtimeDebug
     {
         void Point();
         public bool IsDebugging { get; set; }
+        //public bool IsInDrawCycle { get; set; }
         IDisposable Draw(Action<RenderTarget> action);
     }
 
     public interface IRealtimeDebuggerControl : IRealtimeDebugger
     {
+        //public bool IsStepDebugging { get; set; }
         public void Step(InputEventKeeper input);
-        public void Next();
+        public void NextFrame();
+        public void NextPoint();
         public void Draw(RenderTarget target);
+        public void ReleaseDebugPoints();
     }
 
     public static class IRealtimeDebuggerExt

@@ -18,13 +18,16 @@ namespace ExperimentalGame.Features.Input
 
         public void Iterate(IMechanismIterationContext context)
         {
-            GenMath.Min(TimeSpan.Zero, TimeSpan.Zero, TimeSpan.Zero);
+            //GenMath.Min(TimeSpan.Zero, TimeSpan.Zero, TimeSpan.Zero);
             var input = InputEventKeeper();
             var mouse = MousePosition();
-            foreach (var entityId in context.Should<HasActionQueueComponent, HasInputControlComponent>().Query())
+            foreach (var entityId in context.Should<HasInputControlComponent>())
             {
                 if (input.KeyPressing[Mouse.Button.Left])
-                    context.Add(entityId, new TargetAction { InGamePosition = mouse.InWorld });
+                    context.AddEvent(new TargetEvent { 
+                        InGamePosition = mouse.InWorld, 
+                        SourceEntityId = entityId,
+                    }, [entityId]);
             }
         }
     }

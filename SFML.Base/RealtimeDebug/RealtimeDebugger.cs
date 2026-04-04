@@ -5,13 +5,13 @@ namespace SFML.Base.RealtimeDebug
 
     public class RealtimeDebugger : IRealtimeDebuggerControl
     {
-        public RealtimeDebugger(Action<IRealtimeDebuggerControl, InputEventKeeper> debuggerStep)
-        {
-            DebuggerStep = debuggerStep;
-        }
+        public required Action<IRealtimeDebuggerControl, InputEventKeeper> DebuggerStep { get; init; }
 
+        public AutoResetEvent ActionARE = new(false);
 
-        public AutoResetEvent ARE = new(false);
+        public bool IsStepDebugging { get; set; }
+
+        //public AutoResetEvent DrawARE = new(false);
         private bool isDebugging = false;
         public bool IsDebugging
         {
@@ -21,7 +21,9 @@ namespace SFML.Base.RealtimeDebug
                 if (!value && isDebugging)
                 {
                     isDebugging = false;
+                    //ReleaseAllDrawPoints();
                     ReleaseAllPoints();
+                    IsStepDebugging = false;
                 }
                 else
                 {
@@ -30,24 +32,67 @@ namespace SFML.Base.RealtimeDebug
             }
         }
         public List<RealtimeDebugDraw> DebugPoints { get; set; } = [];
-        public Action<IRealtimeDebuggerControl, InputEventKeeper> DebuggerStep { get; }
+        /*
+        public bool isInDrawCycle = false;
+        public bool IsInDrawCycle
+        {
+            get => isInDrawCycle;
+            set
+            {
+                if (!value && isInDrawCycle)
+                {
+                    isInDrawCycle = false;
+                    ReleaseAllDrawPoints();
+                }
+                else
+                {
+                    isInDrawCycle = value;
+                }
+            }
+        }
+        */
 
         public int lockCount = 0;
-
+        public int drawLockCount = 0;
+        /*
+        public void ReleaseAllDrawPoints()
+        {
+            while (drawLockCount > 0)
+                DrawARE.Set();
+        }
+        */
         public void ReleaseAllPoints()
         {
             while (lockCount > 0)
-                ARE.Set();
+                ActionARE.Set();
         }
-        public void Next()
+
+        public void ReleaseDebugPoints()
         {
-            ARE.Set();
+            DebugPoints = [];
+        }
+
+        public void NextPoint()
+        {
+            ActionARE.Set();
+        }
+
+        public void NextFrame()
+        {
+            IsDebugging = true;
+            IsStepDebugging = true;
         }
         public void Draw(RenderTarget target)
         {
-            var points = DebugPoints.ToArray();
+            List<RealtimeDebugDraw> points;
+            lock (DebugPoints)
+            {
+                points = new List<RealtimeDebugDraw>(DebugPoints.Count);
+                for (int i = 0; i < DebugPoints.Count; i++)
+                    points.Add(DebugPoints[i]);
+            }
             foreach (var point in points)
-                point.Action(target);
+                point?.Action(target);
         }
         public IDisposable Draw(Action<RenderTarget> action) => new RealtimeDebugDraw(this, action);
         public void Point()
@@ -55,10 +100,25 @@ namespace SFML.Base.RealtimeDebug
             if (!IsDebugging)
                 return;
 
+            /*
+            if (isInDrawCycle)
+            {
+                Interlocked.Increment(ref drawLockCount);
+                try
+                {
+                    DrawARE.WaitOne();
+                }
+                finally
+                {
+                    Interlocked.Decrement(ref drawLockCount);
+                }
+            }
+            */
+
             Interlocked.Increment(ref lockCount);
             try
             {
-                ARE.WaitOne();
+                ActionARE.WaitOne();
             }
             finally
             {
@@ -70,6 +130,7 @@ namespace SFML.Base.RealtimeDebug
         {
             DebuggerStep(this, input);
         }
+
 
     }
 }

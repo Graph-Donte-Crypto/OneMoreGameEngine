@@ -1,4 +1,5 @@
 ﻿using AbsoluteEngine.Core.Action;
+using System.Collections;
 using System.Diagnostics.CodeAnalysis;
 
 namespace AbsoluteEngine.Core.Entity;
@@ -24,7 +25,7 @@ public interface IEntityView
     public IEnumerable<EntityId> Query(params ComponentTypeId[] componentTypeIds);
 }
 
-public interface IEntityQuery : IEntityView
+public interface IEntityQuery : IEntityView, IEnumerable<EntityId>
 {
     public IEntityView View { get; set; }
     public ComponentTypeId[] Types { get; set; }
@@ -37,14 +38,26 @@ public class EntityQuery : IEntityQuery
     public T GetEntityComponentUnsafe<T>(EntityId entity) where T : IEntityComponent
         => View.GetEntityComponentUnsafe<T>(entity);
 
+    
+
     public IEnumerable<EntityId> Query(params ComponentTypeId[] componentTypeIds)
         => View.Query([..Types, ..componentTypeIds]);
 
     public bool TryGetEntityComponent<T>(EntityId entity, [NotNullWhen(true)] out T? value) where T : IEntityComponent
         => View.TryGetEntityComponent(entity, out value);
+
+    public IEnumerator<EntityId> GetEnumerator() => View.Query(Types).GetEnumerator();
+    IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
 }
 public static class IEntityViewExt
 {
+    public static bool TryGetEntityComponent<T1, T2>(this IEntityView view, EntityId entityId, [NotNullWhen(true)] out T1? c1, [NotNullWhen(true)] out T2? c2)
+        where T1 : IEntityComponent
+        where T2 : IEntityComponent
+    {
+        c2 = default;
+        return view.TryGetEntityComponent(entityId, out c1) && view.TryGetEntityComponent(entityId, out c2);
+    }
     public static IEntityQuery Should(this IEntityView view, params ComponentTypeId[] types) 
         => new EntityQuery { Types = types, View = view};
     public static IEntityQuery Should<T1>(this IEntityView view)
@@ -55,6 +68,9 @@ public static class IEntityViewExt
         where T2 : IEntityComponent
         => view.Should(T1.ComponentTypeId, T2.ComponentTypeId);
 
+    public static IEnumerable<T1> QueryComponent<T1>(this IEntityView view)
+        where T1 : IEntityComponent
+    => view.Query(T1.ComponentTypeId).Select(view.GetEntityComponentUnsafe<T1>);
     public static IEnumerable<(EntityRef entity, T1 c1)> Query<T1>(this IEntityView view)
         where T1 : IEntityComponent
     => view.Query(T1.ComponentTypeId)

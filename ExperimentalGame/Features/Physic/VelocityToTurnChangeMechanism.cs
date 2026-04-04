@@ -1,5 +1,6 @@
 ﻿using AbsoluteEngine.Core.Entity;
 using AbsoluteEngine.Core.Mechanism;
+using ExperimentalGame.Other;
 
 namespace ExperimentalGame.Features.Physic
 {
@@ -7,9 +8,9 @@ namespace ExperimentalGame.Features.Physic
     {
         public void Iterate(IMechanismIterationContext context)
         {
-            foreach (var (_, vel, delta) in context.View.Query<VelocityComponent, PositionTurnChangeComponent>())
+            foreach (var (_, vel, delta) in context.Query<VelocityComponent, PositionTurnChangeComponent>())
             {
-                delta.Change += vel.Velocity;
+                delta.Change += vel.Velocity * context.StepTime.ToMultiplexer();
             }
         }
     }

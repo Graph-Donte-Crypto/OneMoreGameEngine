@@ -10,13 +10,17 @@ namespace ExperimentalGame.Features.AI
     {
         public void Iterate(IMechanismIterationContext context)
         {
-            var pos = context.Should<HasAITargetComponent>().Query<PositionComponent>().Select(x => x.c1).ToArray();
+            var pos = context.Should<HasAITargetComponent>().QueryComponent<PositionComponent>().ToArray();
 
-            foreach (var entityId in context.Should<HasAIControlComponent, HasActionQueueComponent>().Query().ToArray())
+            foreach (var entityId in context.Should<HasAIControlComponent>())
             {
                 foreach (var targetPos in pos)
                 {
-                    context.Add(entityId, new TargetAction { InGamePosition = targetPos.Position });
+                    context.AddEvent(new TargetEvent
+                    {
+                        InGamePosition = targetPos.Position,
+                        SourceEntityId = entityId,
+                    }, [entityId]);
                 }
             }
         }

@@ -17,7 +17,7 @@ namespace ExperimentalGame.Features.Draw
             if (renderer is null)
                 return;
 
-            foreach (var (entity, pos, size) in context.View.Query<PositionComponent, SizeComponent>())
+            foreach (var (entity, pos, size) in context.Query<PositionComponent, SizeComponent>())
             {
                 var rd = (pos.Position + size.Size / 2);
                 var lu = (pos.Position - size.Size / 2);

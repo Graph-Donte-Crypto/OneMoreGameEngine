@@ -34,7 +34,7 @@ public class EntityManager
 
     public EntityMutRef AddEntity()
     {
-        EntityId entity = new(Guid.NewGuid());
+        EntityId entity = EntityId.New();
         NextTurnActions.Add(NextTurnAction.Add(entity));
         TempEntityAndComponents.Add(entity);
         return new EntityMutRef(entity, this, this);

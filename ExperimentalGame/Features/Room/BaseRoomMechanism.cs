@@ -30,7 +30,7 @@ namespace ExperimentalGame.Features.Room
                 if (!rooms.TryGetValue(roomBound.BoundedRoomId, out var room))
                 {
                     logger?.Log(LogType.Error, $"No room with id: {roomBound.BoundedRoomId}. Cause by: {entityRef.EntityId}. Delete reference");
-                    context.Manager.RemoveEntityComponent<RoomBoundedComponent>(entityRef.EntityId);
+                    context.RemoveEntityComponent<RoomBoundedComponent>(entityRef.EntityId);
                     continue;
                 }
 

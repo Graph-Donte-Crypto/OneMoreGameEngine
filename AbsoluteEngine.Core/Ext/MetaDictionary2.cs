@@ -1,6 +1,162 @@
-﻿using System.Diagnostics.CodeAnalysis;
+﻿using System;
+using System.Collections;
+using System.Diagnostics.CodeAnalysis;
+using System.Runtime.CompilerServices;
 
 namespace AbsoluteEngine.Core.Ext;
+
+public struct HiveBlock<T2>(int size)
+{
+    public T2[] Values = new T2[size];
+    public readonly ref T2 this[int pos] => ref Values[pos];
+}
+
+public static class MyBagBuilder
+{
+    public static SimpleBag<T> Create<T>(ReadOnlySpan<T> items)
+        where T : notnull
+        => new(items);
+}
+
+[CollectionBuilder(typeof(MyBagBuilder), nameof(MyBagBuilder.Create))]
+public struct SimpleBag<T>(int size = 4) where T : notnull {
+    public int Count = 0;
+    public readonly int LastElementIndex => Count - 1;
+    public T[] Elements = new T[size];
+
+    public SimpleBag(ReadOnlySpan<T> span, int size = 4) : this(span.Length > size ? span.Length : size)
+    {
+        span.CopyTo(Elements);
+    }
+
+    public readonly T this[int index]
+    {
+        get => Elements[index];
+        set => Elements[index] = value;
+    }
+    public readonly ref T AsRef(int index) => ref Elements[index];
+    public readonly IEnumerable<T> GetEnumerable() => Elements.Take(Count);
+    public readonly IEnumerator<T> GetEnumerator() => GetEnumerable().GetEnumerator();
+
+    public static T1[] CopyWithNewSize<T1>(T1[] source, int size)
+    {
+        T1[] arr = new T1[size];
+        source.CopyTo(arr, 0);
+        return arr;
+    }
+    public void Realloc(int size) => Elements = CopyWithNewSize(Elements, size);
+
+    public readonly void Swap(int i, int j) => (Elements[i], Elements[j]) = (Elements[j], Elements[i]);
+    public void UnsafeRemoveLast() => Count--;
+
+    public int Add(T element)
+    {
+        if (Count >= Elements.Length)
+            Realloc(Elements.Length * 2);
+        Elements[Count] = element;
+        return Count++;
+    }
+
+    public bool TryPop([NotNullWhen(true)] out T? value)
+    {
+        if (Count == 0)
+        {
+            value = default;
+            return false;
+        }
+        value = Elements[LastElementIndex];
+        UnsafeRemoveLast();
+        return true;
+    }
+
+    public void Remove(int index)
+    {
+        //Maybe replace swap
+        //Elements[index] = Elements[LastElementIndex]
+        Swap(index, LastElementIndex);
+        UnsafeRemoveLast();
+    }
+
+    
+}
+
+public class IndexedBag<T>
+    where T : notnull
+{
+    public int Count = 0;
+
+    /*
+    0  1  2  3  4
+    0  1  2  3  4
+    A0 B1 C2 D3 E4
+    REMOVE 1(B)
+        SWAP B/E
+    0  4  2  3  1
+    0  4  2  3  1
+    A0 E4 C2 D3 B1
+    ADD F
+    0  4  2  3  1
+    0  4  2  3  1
+    A0 E4 C2 D3 F1
+    REMOVE 2(C)
+        SWAP (C/F)
+    0  4  2  3  1
+    0  4  1  3  2
+    A0 E4 F1 D3 C2
+        
+
+
+    0 2 4 3 1
+    0 4 1 3 2
+    A E F D C
+
+    */
+
+    public SimpleBag<int> FreeIndexes = [];
+    public SimpleBag<int> ForwardIndex = [];
+    public SimpleBag<int> BackwardIndex = [];
+    public SimpleBag<T> Values = [];
+
+    
+    public int Add(T value)
+    {
+        if (FreeIndexes.TryPop(out var index))
+        {
+            Values[index] = value;
+            Count++;
+            return index;
+        }
+        else
+        {
+            //Mo FreeIndex -> Count == new index
+            ForwardIndex.Add(Count);
+            BackwardIndex.Add(Count);
+            Values.Add(value);
+            return Count++;
+        }
+    }
+
+    public void Remove(int index)
+    {
+        var targetValuesIndex = ForwardIndex[index];
+        var lastValuesIndex = Count - 1;
+        
+        Values.Swap(targetValuesIndex, lastValuesIndex);
+        BackwardIndex.Swap(targetValuesIndex, lastValuesIndex);
+
+        var targetForwardIndex = BackwardIndex[targetValuesIndex];
+        var lastForwardIndex = BackwardIndex[lastValuesIndex];
+        ForwardIndex.Swap(targetForwardIndex, lastForwardIndex);
+
+        Count--;
+        FreeIndexes.Add(index);
+    }
+}
+
+public class IndexedBagDictionary<TValue> : IMetaDictionary2<int, int, TValue>
+{
+
+}
 
 /// <inheritdoc cref="IMetaDictionary2{TKey1, TKey2, TValue}"/>
 public class MetaDictionary2<TKey1, TKey2, TValue> : IMetaDictionary2<TKey1, TKey2, TValue>
@@ -96,7 +252,7 @@ public class MetaDictionary2<TKey1, TKey2, TValue> : IMetaDictionary2<TKey1, TKe
     {
         var p1Index = Values.Keys.Select(x => x.Item1).ToHashSet();
         var p2Index = Values.Keys.Select(x => x.Item2).ToHashSet();
-        
+
         foreach (var p1 in p1Index)
             PK1Index[p1].Clear();
 
@@ -118,14 +274,19 @@ public class MetaDictionary2<TKey1, TKey2, TValue> : IMetaDictionary2<TKey1, TKe
 public static class QueryExt
 {
     public static IEnumerable<TIKey1> QueryAnd<TIKey1, TIKey2>(
-        this IReadOnlyDictionary<TIKey2, HashSet<TIKey1>> index, 
+        this IReadOnlyDictionary<TIKey2, HashSet<TIKey1>> index,
         params TIKey2[] keys
     )
         where TIKey1 : notnull
         where TIKey2 : notnull
     {
         if (keys.Length == 0)
-            return [];
+        {
+            var altIndex = new HashSet<TIKey1>();
+            foreach (var (_, value) in index)
+                altIndex.UnionWith(value);
+            return altIndex;
+        }
 
         var subIndexes = index.Where(x => keys.Contains(x.Key)).Select(x => x.Value).ToArray();
 

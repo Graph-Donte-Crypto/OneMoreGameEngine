@@ -1,7 +1,17 @@
 ﻿using System.Diagnostics.CodeAnalysis;
 
 namespace AbsoluteEngine.Core.Entity;
-public record struct EntityId(Guid Guid);
+public record struct EntityId(int Number)
+{
+    private static int LastId = 0;
+    public static EntityId New() => new(Interlocked.Increment(ref LastId));
+    
+    public static readonly EntityId Invalid = new(0);
+
+    public readonly int CompareTo(EntityId other)
+        //left.Guid.CompareTo(right.Guid)
+        => Number.CompareTo(other.Number);
+}
 
 public readonly record struct EntityRef(EntityId EntityId, IEntityView View)
 {
@@ -10,8 +20,7 @@ public readonly record struct EntityRef(EntityId EntityId, IEntityView View)
     public readonly bool TryGetComponent<T1, T2>([NotNullWhen(true)] out T1? c1, [NotNullWhen(true)] out T2? c2)
         where T1 : IEntityComponent
         where T2 : IEntityComponent {
-        c2 = default;
-        return View.TryGetEntityComponent(EntityId, out c1) && View.TryGetEntityComponent(EntityId, out c2);
+        return View.TryGetEntityComponent(EntityId, out c1, out c2);
     }
 }
 

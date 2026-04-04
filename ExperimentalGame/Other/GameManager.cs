@@ -39,16 +39,18 @@ namespace ExperimentalGame.Other
         {
             var mechanismContext = new MechanismIterationContext
             {
-                Manager = GameState.EntityManager,
-                View = GameState.EntityManager,
-                Action = GameState.ActionManager,
+                EntityManager = GameState.EntityManager,
+                EntityView = GameState.EntityManager,
+                EventManager = GameState.EventManager,
+                EventView = GameState.EventManager,
+                //Action = GameState.ActionManager,
             };
             RenderWindow.Closed += (sender, args) =>
             {
                 RenderWindow.Close();
             };
 
-            object entityManagerLocker = new();
+            object criticalLock = new();
             object actonPartLocker = new();
             void actionPart()
             {
@@ -56,13 +58,14 @@ namespace ExperimentalGame.Other
                 {
                     RealInputEventKeeper.CopyTo(GameState.Input);
                     GameState.Mouse.Update(RenderWindow);
-                    GameState.ActionManager.Iteration();
-                    lock (entityManagerLocker)
+                    GameState.EventManager.Iteration();
+                    lock (criticalLock)
                     {
                         GameState.EntityManager.Iteration();
                     }
-                    ActionMechanismContainer.Execute(mechanismContext, MechanismCasing);
-                    GameState.EventManager.Iteration(GameState.EntityManager, GameState.EntityManager);
+                    MechanismCasing.Encase(ActionMechanismContainer, mechanismContext);
+                    //ActionMechanismContainer.Execute(mechanismContext, MechanismCasing);
+                    //GameState.EventManager.Iteration(GameState.EntityManager, GameState.EntityManager);
                     GameState.Input.Flush();
                 }
             }
@@ -94,9 +97,11 @@ namespace ExperimentalGame.Other
                 else
                     debuggerAre.Set();
 
-                lock (entityManagerLocker)
+                lock (criticalLock)
                 {
+                    //GameState.Debugger.IsInDrawCycle = true;
                     DrawMechanismContainer.Execute(mechanismContext, MechanismCasing);
+                    //GameState.Debugger.IsInDrawCycle = false;
                 }
                 if (GameState.Debugger.IsDebugging)
                     GameState.Debugger.Draw(RenderWindow);

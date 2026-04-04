@@ -1,4 +1,5 @@
-﻿using SFML.Base.RealtimeDebug;
+﻿using SFML.Base.Math;
+using SFML.Base.RealtimeDebug;
 using SFML.Graphics;
 using SFML.System;
 using System.Numerics;
@@ -7,8 +8,15 @@ using System.Security.Cryptography;
 
 namespace SFML.Base
 {
+    public struct CollisionEntity
+    {
+        public Vector2f LU;
+        public Vector2f Size;
+        public Vector2f Delta;
+    }
     public static class DrawHelper
     {
+
         public static (Vector2f ru, Vector2f ld) GetRectangeOtherPoints(Vector2f lu, Vector2f rd)
         {
             return (new Vector2f(rd.X, lu.Y), new Vector2f(lu.X, rd.Y));

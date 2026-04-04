@@ -1,4 +1,4 @@
-﻿using SFML.Base;
+﻿using SFML.Base.Math;
 using SFML.System;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;

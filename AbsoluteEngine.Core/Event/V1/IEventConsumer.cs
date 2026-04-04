@@ -1,5 +1,5 @@
 ﻿namespace AbsoluteEngine.Core.Event.V1;
 public interface IEventConsumer
 {
-    public void ProcessOneEvent(EventConsumerContext context, IEvent @event);
+    public void ProcessOneEvent(EventConsumerContext context, IV1Event @event);
 }

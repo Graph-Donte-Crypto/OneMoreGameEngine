@@ -8,12 +8,12 @@ namespace ExperimentalGame.Features.Misc.TTL
     {
         public void Iterate(IMechanismIterationContext context)
         {
-            foreach (var (entity, ttl) in context.View.Query<TTLComponent>())
+            foreach (var (entity, ttl) in context.Query<TTLComponent>())
             {
                 if (ttl.TTL > context.StepTime)
                     ttl.TTL -= context.StepTime;
                 else
-                    context.Manager.RemoveEntity(entity.EntityId);
+                    context.RemoveEntity(entity.EntityId);
             }
         }
     }

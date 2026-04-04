@@ -2,7 +2,7 @@
 using AbsoluteEngine.Core.Mechanism;
 using ExperimentalGame.Features.Physic;
 using ExperimentalGame.Other;
-using SFML.Base;
+using SFML.Base.Math;
 
 namespace ExperimentalGame.Features.Physic
 {
@@ -10,7 +10,7 @@ namespace ExperimentalGame.Features.Physic
     {
         public void Iterate(IMechanismIterationContext context)
         {
-            foreach (var (_, _, vel) in context.View.Query<VelocityFrictionComponent, VelocityComponent>())
+            foreach (var (_, _, vel) in context.Query<VelocityFrictionComponent, VelocityComponent>())
             {
                 if (vel.Velocity.Mag() < 0.01)
                     vel.Velocity = (0, 0);

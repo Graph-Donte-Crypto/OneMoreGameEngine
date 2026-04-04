@@ -4,7 +4,7 @@ using SFML.System;
 namespace ExperimentalGame.Features.Physic
 {
     /// <summary>
-    /// Left Right Corner
+    /// Center of Body
     /// </summary>
     /// <param name="Position"></param>
     public class PositionComponent(Vector2f Position) : IEntityComponent<PositionComponent>

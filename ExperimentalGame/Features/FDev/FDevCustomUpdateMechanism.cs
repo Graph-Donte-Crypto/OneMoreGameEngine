@@ -7,7 +7,7 @@ namespace ExperimentalGame.Features.FDev
     {
         public void Iterate(IMechanismIterationContext context)
         {
-            foreach (var (entity, customUpdate) in context.View.Query<FDevCustomUpdateComponent>())
+            foreach (var (entity, customUpdate) in context.Query<FDevCustomUpdateComponent>())
             {
                 customUpdate.Update(entity, context);
             }

@@ -3,6 +3,7 @@ using AbsoluteEngine.Core.Mechanism;
 using ExperimentalGame.Features.Physic;
 using ExperimentalGame.Other;
 using SFML.Base;
+using SFML.Base.Math;
 using SFML.System;
 using SFML.Window;
 
@@ -15,7 +16,7 @@ namespace ExperimentalGame.Features.Input
         public void Iterate(IMechanismIterationContext context)
         {
             var input = InputEventKeeper();
-            foreach (var (entity, _) in context.View.Query<HasInputControlComponent>())
+            foreach (var (entity, _) in context.Query<HasInputControlComponent>())
             {
                 if (entity.TryGetComponent<VelocityComponent>(out var vel))
                 {
